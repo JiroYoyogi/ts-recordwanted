@@ -14,10 +14,11 @@ function VinylRecordFilters() {
         <button type="button">OTHERS</button>
       </div>
       <div className="filter filter-purchased">
+        <label>購入完了</label>
         <button className="is-active" type="button">
-          未購入
+          未
         </button>
-        <button type="button">購入済み</button>
+        <button type="button">済</button>
       </div>
       <div className="filter filter-sort">
         <label htmlFor="sort-order">並び順</label>

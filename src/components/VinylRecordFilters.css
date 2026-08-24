@@ -11,6 +11,7 @@
   display: flex;
   gap: 16px;
   font-size: 14px;
+  align-items: center;
 }
 .filter button {
   font-weight: bold;

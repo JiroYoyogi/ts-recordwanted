@@ -1,0 +1,51 @@
+.record-table {
+  margin-inline: auto;
+  width: 1000px;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  table-layout: fixed;
+}
+
+.record-table th,
+.record-table td {
+  border: 1px solid var(--color-border);
+  padding: 4px;
+}
+
+.record-table th {
+  font-size: 12px;
+}
+
+.record-table__item {
+  text-align: center;
+
+  .item__artist {
+    width: 180px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .item__title {
+    width: 320px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .item__purchased {
+    width: 64px;
+  }
+  .item__registration-date {
+    width: 120px;
+  }
+  .item__genre {
+    width: 88px;
+  }
+  .item__level {
+    width: 88px;
+  }
+  .item__youtube {
+    width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
