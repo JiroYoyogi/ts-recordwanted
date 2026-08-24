@@ -1,0 +1,11 @@
+.appFooter {
+  background-color: var(--color-primary);
+  padding-block: 16px;
+  padding-inline: 24px;
+  text-align: center;
+
+  p {
+    color: #fff;
+    font-size: 14px;
+  }
+}

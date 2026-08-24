@@ -619,6 +619,22 @@ The exact order may change as we discuss the implementation.
 
 ---
 
+# CSS Naming Policy
+
+The author intentionally uses short CSS class names such as
+`.form`, `.filter`, and `.is-active` and understands that imported
+CSS files are globally scoped.
+
+Do not recommend component-specific prefixes, BEM, CSS Modules,
+or renaming these classes solely to prevent hypothetical naming
+collisions.
+
+Only point out CSS class naming when an actual collision or
+concrete maintainability problem exists, or when the user
+explicitly asks for naming advice.
+
+---
+
 # Important Rule
 
 The primary goal is:
