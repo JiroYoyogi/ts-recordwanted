@@ -1,0 +1,16 @@
+:root {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP',
+    sans-serif;
+
+  color: #222;
+  background-color: #fff;
+
+  --color-primary: #4385f5;
+  --color-danger: #ff4053;
+  --color-border: #d8d8d8;
+}
+
+body {
+  background-color: #fff;
+}

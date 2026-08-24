@@ -1,0 +1,73 @@
+/* すべての要素で、paddingとborderをwidth・heightに含める */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ブラウザ標準の余白をリセット */
+* {
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 画像が親要素からはみ出さないようにする */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* フォーム部品にbodyと同じフォントを使う */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ボタンを操作可能だと分かりやすくする */
+button {
+  cursor: pointer;
+}
+
+/* 長いURLやタイトルによるレイアウト崩れを防ぐ */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* テーブルのセル境界を重ねる */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* リンクの色を周囲の文字色に合わせる */
+a {
+  color: inherit;
+}
+
+/* Reactアプリ全体の高さを確保する */
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
