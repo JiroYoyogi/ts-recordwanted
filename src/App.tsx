@@ -1,9 +1,10 @@
+import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import VinylRecordForm from './components/VinylRecordForm';
 import VinylRecordFilters from './components/VinylRecordFilters';
 import VinylRecordTable from './components/VinylRecordTable';
-import './App.css';
+import { dummyVinylRecords } from './data/dummyVinylRecords';
 
 function App() {
   return (
@@ -12,7 +13,7 @@ function App() {
       <main className="appMain">
         <VinylRecordForm />
         <VinylRecordFilters />
-        <VinylRecordTable />
+        <VinylRecordTable records={dummyVinylRecords} />
       </main>
       <Footer />
     </div>

@@ -1,6 +1,11 @@
 import './VinylRecordTable.css';
+import type { VinylRecord } from '../types/record';
 
-function VinylRecordTable() {
+interface VinylRecordTableProps {
+  records: VinylRecord[];
+}
+
+function VinylRecordTable({ records }: VinylRecordTableProps) {
   return (
     <table className="record-table">
       <thead className="record-table__header">
@@ -15,36 +20,27 @@ function VinylRecordTable() {
         </tr>
       </thead>
       <tbody className="record-table__body">
-        <tr className="record-table__item">
-          <td className="item__artist">Sounds Of Blackness</td>
-          <td className="item__title">
-            Everything Is Gonna Be Alright (CJ's Extended)
-          </td>
-          <td className="item__purchased">済</td>
-          <td className="item__registration-date">2026年1月1日</td>
-          <td className="item__genre">R&B</td>
-          <td className="item__level">★★★</td>
-          <td className="item__youtube">
-            <a href="https://www.youtube.com/watch?v=tquEraeQOR0">
-              https://www.youtube.com/watch?v=tquEraeQOR0
-            </a>
-          </td>
-        </tr>
-        <tr className="record-table__item">
-          <td className="item__artist">Sounds Of Blackness</td>
-          <td className="item__title">
-            Everything Is Gonna Be Alright (CJ's Extended)
-          </td>
-          <td className="item__purchased">未</td>
-          <td className="item__registration-date">2026年1月1日</td>
-          <td className="item__genre">R&B</td>
-          <td className="item__level">★★★</td>
-          <td className="item__youtube">
-            <a href="https://www.youtube.com/watch?v=tquEraeQOR0">
-              https://www.youtube.com/watch?v=tquEraeQOR0
-            </a>
-          </td>
-        </tr>
+        {records.map((record) => (
+          <tr key={record.id} className="record-table__item">
+            <td className="item__artist">{record.artist}</td>
+
+            <td className="item__title">{record.title}</td>
+
+            <td className="item__purchased">
+              {record.purchased ? '済' : '未'}
+            </td>
+
+            <td className="item__registration-date">{record.createdAt}</td>
+
+            <td className="item__genre">{record.genre}</td>
+
+            <td className="item__level">{'★'.repeat(record.level)}</td>
+
+            <td className="item__youtube">
+              <a href={record.youtubeUrl}>{record.youtubeUrl}</a>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );
