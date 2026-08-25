@@ -1,6 +1,10 @@
-export type Genre = 'HIP HOP' | 'R&B' | 'SOUL' | 'FUNK' | 'OTHERS';
+export const GENRES = ['HIP HOP', 'R&B', 'SOUL', 'FUNK', 'OTHERS'] as const;
+// 'HIP HOP' | 'R&B' | 'SOUL' | 'FUNK' | 'OTHERS'
+export type Genre = (typeof GENRES)[number];
 
-export type WantLevel = 1 | 2 | 3;
+export const WANT_LEVELS = [1, 2, 3] as const;
+// 1 | 2 | 3
+export type WantLevel = (typeof WANT_LEVELS)[number];
 
 export interface VinylRecord {
   id: string;
@@ -19,3 +23,11 @@ export type CreateVinylRecordInput = Omit<
   VinylRecord,
   'id' | 'purchased' | 'createdAt' | 'updatedAt'
 >;
+
+export function isGenre(value: string): value is Genre {
+  return GENRES.some((genre) => genre === value);
+}
+
+export function isWantLevel(value: number): value is WantLevel {
+  return WANT_LEVELS.some((level) => level === value);
+}
