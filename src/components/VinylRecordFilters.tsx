@@ -1,24 +1,58 @@
 import './VinylRecordFilters.css';
+import {
+  PURCHASE_FILTER_LABELS,
+  PURCHASE_FILTERS,
+  type GenreFilter,
+  type PurchaseFilter,
+} from '../types/recordFilters';
+import { GENRES } from '../types/record';
 
-function VinylRecordFilters() {
+interface VinylRecordFiltersProps {
+  genreFilter: GenreFilter;
+  purchaseFilter: PurchaseFilter;
+  onGenreFilterChange: (input: GenreFilter) => void;
+  onPurchaseFilterChange: (input: PurchaseFilter) => void;
+}
+
+function VinylRecordFilters({
+  genreFilter,
+  purchaseFilter,
+  onGenreFilterChange,
+  onPurchaseFilterChange,
+}: VinylRecordFiltersProps) {
   return (
     <div className="filters">
       <div className="filter filter-genre">
-        <button className="is-active" type="button">
+        <button
+          className={genreFilter === 'ALL' ? 'is-active' : undefined}
+          type="button"
+          onClick={() => onGenreFilterChange('ALL')}
+        >
           ALL
         </button>
-        <button type="button">HIP HOP</button>
-        <button type="button">R&B</button>
-        <button type="button">SOUL</button>
-        <button type="button">FUNK</button>
-        <button type="button">OTHERS</button>
+        {GENRES.map((genre) => (
+          <button
+            key={genre}
+            className={genreFilter === genre ? 'is-active' : undefined}
+            type="button"
+            onClick={() => onGenreFilterChange(genre)}
+          >
+            {genre}
+          </button>
+        ))}
       </div>
       <div className="filter filter-purchased">
         <label>購入完了</label>
-        <button className="is-active" type="button">
-          未
-        </button>
-        <button type="button">済</button>
+        {PURCHASE_FILTERS.map((filter) => (
+          <button
+            key={filter}
+            className={purchaseFilter === filter ? 'is-active' : undefined}
+            type="button"
+            onClick={() => onPurchaseFilterChange(filter)}
+          >
+            {PURCHASE_FILTER_LABELS[filter]}
+          </button>
+        ))}
       </div>
       <div className="filter filter-sort">
         <label htmlFor="sort-order">並び順</label>

@@ -506,7 +506,10 @@ This should be treated as an important TypeScript learning topic.
 
 # Testing
 
-Use Jest for testing.
+Use Vitest for testing.
+
+Prefer importing test APIs explicitly from `vitest` rather than enabling global
+test APIs.
 
 The main objective is to review practical testing alongside TypeScript.
 
@@ -532,9 +535,9 @@ Good testing targets include:
 Where appropriate, explain the distinction between:
 
 - TypeScript compile-time guarantees
-- Jest runtime tests
+- Vitest runtime tests
 
-For example, an invalid type assignment should normally be caught by TypeScript rather than tested with Jest.
+For example, an invalid type assignment should normally be caught by TypeScript rather than tested with Vitest.
 
 ---
 
@@ -612,7 +615,7 @@ A reasonable order is:
 9. Add deletion
 10. Add purchase status updates
 11. Add type guards for stored data
-12. Add and improve Jest tests
+12. Add and improve Vitest tests
 13. Refactor repeated logic using appropriate TypeScript features
 
 The exact order may change as we discuss the implementation.
