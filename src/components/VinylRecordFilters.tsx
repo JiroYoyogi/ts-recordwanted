@@ -34,6 +34,7 @@ function VinylRecordFilters({
       <div className="filter filter-genre">
         <button
           className={genreFilter === 'ALL' ? 'is-active' : undefined}
+          aria-pressed={genreFilter === 'ALL'}
           type="button"
           onClick={() => onGenreFilterChange('ALL')}
         >
@@ -43,6 +44,7 @@ function VinylRecordFilters({
           <button
             key={genre}
             className={genreFilter === genre ? 'is-active' : undefined}
+            aria-pressed={genreFilter === genre}
             type="button"
             onClick={() => onGenreFilterChange(genre)}
           >
@@ -56,6 +58,7 @@ function VinylRecordFilters({
           <button
             key={filter}
             className={purchaseFilter === filter ? 'is-active' : undefined}
+            aria-pressed={purchaseFilter === filter}
             type="button"
             onClick={() => onPurchaseFilterChange(filter)}
           >
