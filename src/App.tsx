@@ -9,6 +9,8 @@ import type { CreateVinylRecordInput, VinylRecord } from './types/record';
 import type { GenreFilter, PurchaseFilter } from './types/recordFilters';
 import { useState } from 'react';
 import { filterVinylRecords } from './utils/filterVinylRecords';
+import { sortVinylRecords } from './utils/sortVinylRecords';
+import type { SortOrders } from './types/recordSorter';
 
 function App() {
   const [vinylRecordList, setVinylRecordList] =
@@ -17,6 +19,7 @@ function App() {
   const [genreFilter, setGenreFilter] = useState<GenreFilter>('ALL');
   const [purchaseFilter, setPurchaseFilter] =
     useState<PurchaseFilter>('UNPURCHASED');
+  const [sortOrder, setSortOrder] = useState<SortOrders>('date-desc');
 
   const addVinylRecordList = (formData: CreateVinylRecordInput) => {
     const currentTime = new Date().toISOString();
@@ -30,11 +33,13 @@ function App() {
     setVinylRecordList((prev) => [vinylRecord, ...prev]);
   };
 
-  const filteredVinylRecords = filterVinylRecords(
+  let filteredVinylRecords = filterVinylRecords(
     vinylRecordList,
     genreFilter,
     purchaseFilter,
   );
+
+  filteredVinylRecords = sortVinylRecords(filteredVinylRecords, sortOrder);
 
   return (
     <div className="app">
@@ -42,10 +47,12 @@ function App() {
       <main className="appMain">
         <VinylRecordForm addVinylRecordList={addVinylRecordList} />
         <VinylRecordFilters
+          sortOrder={sortOrder}
           genreFilter={genreFilter}
           purchaseFilter={purchaseFilter}
           onGenreFilterChange={setGenreFilter}
           onPurchaseFilterChange={setPurchaseFilter}
+          onSortOrderChange={setSortOrder}
         />
         <VinylRecordTable records={filteredVinylRecords} />
       </main>

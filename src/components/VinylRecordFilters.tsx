@@ -6,19 +6,28 @@ import {
   type PurchaseFilter,
 } from '../types/recordFilters';
 import { GENRES } from '../types/record';
-
+import {
+  SORT_ORDERS,
+  SORT_ORDERS_LABELS,
+  isSortOrder,
+  type SortOrders,
+} from '../types/recordSorter';
 interface VinylRecordFiltersProps {
+  sortOrder: SortOrders;
   genreFilter: GenreFilter;
   purchaseFilter: PurchaseFilter;
   onGenreFilterChange: (input: GenreFilter) => void;
   onPurchaseFilterChange: (input: PurchaseFilter) => void;
+  onSortOrderChange: (input: SortOrders) => void;
 }
 
 function VinylRecordFilters({
+  sortOrder,
   genreFilter,
   purchaseFilter,
   onGenreFilterChange,
   onPurchaseFilterChange,
+  onSortOrderChange,
 }: VinylRecordFiltersProps) {
   return (
     <div className="filters">
@@ -56,11 +65,22 @@ function VinylRecordFilters({
       </div>
       <div className="filter filter-sort">
         <label htmlFor="sort-order">並び順</label>
-        <select id="sort-order" name="sortOrder">
-          <option value="artist-asc">アーティスト名 A → Z</option>
-          <option value="artist-desc">アーティスト名 Z → A</option>
-          <option value="date-asc">登録日 新 → 古</option>
-          <option value="date-desc">登録日 古 → 新</option>
+        <select
+          id="sort-order"
+          name="sortOrder"
+          value={sortOrder}
+          onChange={(event: React.ChangeEvent<HTMLSelectElement>) => {
+            const value = event.target.value;
+            if (isSortOrder(value)) {
+              onSortOrderChange(value);
+            }
+          }}
+        >
+          {SORT_ORDERS.map((type) => (
+            <option key={type} value={type}>
+              {SORT_ORDERS_LABELS[type]}
+            </option>
+          ))}
         </select>
       </div>
     </div>
