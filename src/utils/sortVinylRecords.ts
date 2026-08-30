@@ -13,8 +13,8 @@ export function sortVinylRecords(
       });
 
     case 'artist-desc':
-      return records.toSorted((b, a) => {
-        return a.artist.localeCompare(b.artist, 'ja');
+      return records.toSorted((a, b) => {
+        return b.artist.localeCompare(a.artist, 'ja');
       });
 
     case 'date-asc':
@@ -22,8 +22,8 @@ export function sortVinylRecords(
         return a.createdAt.localeCompare(b.createdAt);
       });
     case 'date-desc':
-      return records.toSorted((b, a) => {
-        return a.createdAt.localeCompare(b.createdAt);
+      return records.toSorted((a, b) => {
+        return b.createdAt.localeCompare(a.createdAt);
       });
   }
 }
